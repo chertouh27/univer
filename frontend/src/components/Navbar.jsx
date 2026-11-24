@@ -12,22 +12,34 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link to="/" className="brand">University Portal</Link>
+      <Link to="/" className="brand">
+        <img src="/images/logo.png" alt="University logo" />
+        <span>
+          UNIVERSITY M'HAMED
+          <br />
+          BOUGARA - BOUMERDES
+        </span>
+      </Link>
 
-      <nav>
+      <nav className="nav-links">
         <NavLink to="/">Home</NavLink>
-        <NavLink to="/departments">Departments</NavLink>
+        <NavLink to="/departments">Faculties</NavLink>
         <NavLink to="/news">News</NavLink>
-
         {isAdmin ? (
           <>
             <NavLink to="/admin">Admin</NavLink>
-            <button onClick={handleLogout} className="btn-link">Logout</button>
+            <button onClick={handleLogout} className="btn-link">
+              Logout
+            </button>
           </>
         ) : (
           <NavLink to="/login">Admin Login</NavLink>
         )}
       </nav>
+
+      {/* <div className="nav-right">
+        <span>🌐 EN ▾</span>
+      </div> */}
     </header>
   );
 }

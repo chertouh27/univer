@@ -16,9 +16,14 @@ export default function DepartmentsPage() {
 
   return (
     <main className="container">
-      <h1>Departments</h1>
-      {loading && <p>Loading...</p>}
-      {error && <p className="error">{error}</p>}
+      <header className="page-header">
+        <h1>Faculties & Institutes</h1>
+        <p>Discover our departments and their programs</p>
+      </header>
+
+      {loading && <p className="center">Loading...</p>}
+      {error && <p className="error center">{error}</p>}
+
       <div className="grid">
         {departments.map((d) => (
           <DepartmentCard key={d.id} department={d} />
