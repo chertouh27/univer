@@ -1,0 +1,26 @@
+import "dotenv/config";
+import bcrypt from "bcrypt";
+import pool from "../config/db.js";
+
+async function createAdmin() {
+  const username = process.env.ADMIN_USERNAME || "admin";
+  const password = process.env.ADMIN_PASSWORD || "aliloRaslkilo";
+
+  // Hash the password (10 = salt rounds)
+  const passwordHash = await bcrypt.hash(password, 10);
+
+  await pool.query(
+    `INSERT INTO users (username, password_hash)
+     VALUES ($1, $2)
+     ON CONFLICT (username) DO NOTHING`,
+    [username, passwordHash]
+  );
+
+  console.log(`Admin user "${username}" is ready`);
+  await pool.end();
+}
+
+createAdmin().catch((error) => {
+  console.error("Failed to create admin:", error.message);
+  process.exit(1);
+});
