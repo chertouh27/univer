@@ -4,7 +4,7 @@ import pool from "../config/db.js";
 
 async function createAdmin() {
   const username = process.env.ADMIN_USERNAME || "admin";
-  const password = process.env.ADMIN_PASSWORD || "aliloRaslkilo";
+  const password = process.env.ADMIN_PASSWORD || "OkbaCloud@";
 
   // Hash the password (10 = salt rounds)
   const passwordHash = await bcrypt.hash(password, 10);
