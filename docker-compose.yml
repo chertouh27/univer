@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16
+    container_name: univer-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/database:/docker-entrypoint-initdb.d:ro
+    networks:
+      - univer-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: univer-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      PORT: 5000
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - univer-net
+
+  frontend:
+    build: ./frontend
+    container_name: univer-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - univer-net
+
+volumes:
+  pgdata:
+
+networks:
+  univer-net:
